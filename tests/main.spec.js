@@ -1,10 +1,15 @@
 import {test , expect} from '@playwright/test';
+import { login } from '../Pages/login';
 
 test.describe("Automate the website" , ()=>{
+
+   
 
     test("Go to the page and click on the Shop", async({browser}) => {
        const Context = await browser.newContext();
        const page = await Context.newPage();
+
+       const log = new login(page);
 
         await  test.step("go to the URl", async ()=>{
         await page.goto('https://qaautomationlabs.com/');
@@ -16,10 +21,11 @@ test.describe("Automate the website" , ()=>{
          await expect(page).toHaveURL('https://shop.qaautomationlabs.com/');
        })
 
-       await test.step("For New User Clik on the register Here" , async ()=>{
-          await page.getByTestId('register-link').click();
-          await expect(page).toHaveURL('https://shop.qaautomationlabs.com/register.php');
+       await test.step("Enter the login details", async()=>{
+            await log.fillLogin();
+            await expect(page).toHaveURL(`https://shop.qaautomationlabs.com/shop.php`);
        })
+
 
     })
     
